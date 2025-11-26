@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Prompted by the Body - A catalogue exploring embodied AI interactions through 5 experiments investigating breath, heart rate, mood, movement, and typing patterns as input modalities.">
+    <title>Catalogue of making</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sometype+Mono:ital,wght@0,400..700;1,400..700&family=Stack+Sans+Text:wght@200..700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon.png">
+    <link rel="shortcut icon" href="assets/favicon.png">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="https://unpkg.com/split-type"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+
+</head>
+
+<body class="bg-black text-white">
+    <!-- Main Container -->
+    <div class="bg-black flex flex-col items-center relative w-full min-h-screen">
+        <!-- Navigation Switcher -->
+        <div id="nav-switcher" class="nav-switcher-root">
+            <div class="nav-switcher-content">
+                <button class="nav-button" data-target="#experiment-1">1</button>
+                <button class="nav-button" data-target="#experiment-2">2</button>
+                <button class="nav-button" data-target="#experiment-3">3</button>
+                <button class="nav-button" data-target="#experiment-4">4</button>
+                <button class="nav-button" data-target="#experiment-5">5</button>
+                <div class="nav-pill"></div>
+                <div class="nav-glow"></div>
+            </div>
+        </div>
+        <!-- Header/Hero Section -->
+        <header id="intro-header" class="container-header">
+            <div class="flex items-start relative w-full">
+                <!-- Navigation -->
+                <nav class="flex-1 nav-section">
+                    <header class="flex-1 box-border flex flex-col items-start min-h-px p-0">
+                        <h2 class="block text-mono-primary w-full animate-reveal delay-1">
+                            PROMPTED BY THE BODY // CATALOGUE OF MAKING
+                        </h2>
+                    </header>
+                </nav>
+                <!-- Title Section -->
+                <div class="flex-1 flex flex-col gap-[100px] items-start min-h-px relative">
+                    <div class="nav-section relative w-full">
+                        <div class="flex-1 text-mono-primary">
+                            <h2 class="block mb-0 animate-reveal delay-2">AY 24/25 GRADUATION PROJECT</h2>
+                            <h2 class="block animate-reveal delay-3">GU YUYANG</h2>
+                        </div>
+                    </div>
+                    <div class="section-large text-[#eeeeee]">
+                        <h1
+                            class="block font-eb-garamond font-medium leading-[0.95] relative text-[40px] tracking-[-1px] w-full animate-reveal delay-4">
+                            Catalogue of making
+                        </h1>
+                        <div class="relative w-full">
+                            <p class="mb-0 animate-reveal delay-5">Prompted by the Body begins with a simple question:
+                                what happens when our
+                                bodies, rather than our keyboards, lead the conversation with AI?</p>
+                            <p class="mb-0">&nbsp;</p>
+                            <p class="mb-0 animate-reveal delay-6">The disembodied nature of current LLM chat
+                                interfaces, which reduce human
+                                expression to typed text and systematically discard the rich somatic information present
+                                in how we think, feel, and communicate.</p>
+                            <p class="mb-0">&nbsp;</p>
+                            <p class="animate-reveal delay-7">Through 5 experiments, beginning with an analysis of
+                                typing patterns to establish embodied baselines in text input, then exploring breath,
+                                heart rate, mood, and movement as direct body-based modalities, the project investigates
+                                how embodied interactions can make reflective AI engagement more accessible and
+                                grounded.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Card Scroll Section -->
+        <main
+            class="box-border flex flex-col gap-[24px] items-start justify-center max-w-full py-[200px] relative w-full card-scroll carousel-section"
+            tabindex="-1">
+            <div class="carousel-track carousel-track-animated">
+                <!-- Card 1 - Experiment 1 -->
+                <div class="experiment-card" data-target="#experiment-1">
+                    <div class="card-inner">
+                        <div class="card-glow card-glow--red"></div>
+                        <div class="card-cursor-glow card-cursor-glow--red"></div>
+                        <div class="card-image-container">
+                            <div
+                                class="absolute aspect-[3600/2166] left-[-87px] right-[-87px] top-1/2 translate-y-[-50%]">
+                                <img alt="" class="img-responsive"
+                                    src="assets/3a5afe57277d66bd5288de1dd25e61a1bdd42247.png" />
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-row">
+                                <div class="card-column">
+                                    <div class="card-title">
+                                        <p class="leading-[1.5] whitespace-pre">Experiment 1</p>
+                                    </div>
+                                </div>
+                                <div class="card-column">
+                                    <div class="text-mono-subdued">
+                                        <p class="leading-[1.3] whitespace-pre">p5.js</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-row">
+                                <div class="card-column">
+                                    <div class="text-mono-subdued">
+                                        <p class="leading-[1.3] whitespace-pre">TYPING ANALYSIS</p>
+                                    </div>
+                                </div>
+                                <div class="h-[18px] w-[24px]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 - Experiment 2 -->
+                <div class="experiment-card" data-target="#experiment-2">
+                    <div class="card-inner">
+                        <div class="card-glow card-glow--purple"></div>
+                        <div class="card-cursor-glow card-cursor-glow--purple"></div>
+                        <div class="card-image-container">
+                            <div class="absolute aspect-[4096/2731] bottom-0 left-1/2 top-0 translate-x-[-50%]">
+                                <img alt="" class="img-responsive"
+                                    src="assets/9700e272d77ee6825ad9b634ec2f021722bc6b86.png" />
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-row">
+                                <div class="card-column">
+                                    <div class="card-title">
+                                        <p class="leading-[1.5] whitespace-pre">Experiment 2</p>
+                                    </div>
+                                </div>
+                                <div class="card-column">
+                                    <div class="text-mono-subdued">
+                                        <p class="leading-[1.3] whitespace-pre">Arduino, THREE.js</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-row">
+                                <div class="card-column">
+                                    <div class="text-mono-subdued">
+                                        <p class="leading-[1.3] whitespace-pre">BREATH</p>
+                                    </div>
+                                </div>
+                                <div class="h-[18px] w-[24px]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 - Experiment 3 -->
+                <div class="experiment-card" data-target="#experiment-3">
+                    <div class="card-inner">
+                        <div class="card-glow card-glow--brown"></div>
+                        <div class="card-cursor-glow card-cursor-glow--brown"></div>
+                        <div class="card-image-container">
+                            <div
+                                class="absolute aspect-[1280/720] bottom-0 left-[calc(50%-14px)] top-0 translate-x-[-50%]">
+                                <img alt="" class="img-responsive"
+                                    src="assets/39f9baef6eacc6494583f02c709e484f4b314258.png" />
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-row">
+                                <div class="card-column">
+                                    <div class="card-title">
+                                        <p class="leading-[1.5] whitespace-pre">Experiment 3</p>
+                                    </div>
+                                </div>
+                                <div class="card-column">
+                                    <div class="text-mono-subdued">
+                                        <p class="leading-[1.3] whitespace-pre">Arduino, THREE.js</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-row">
+                                <div class="card-column">
+                                    <div class="text-mono-subdued">
+                                        <p class="leading-[1.3] whitespace-pre">HEART RATE</p>
+                                    </div>
+                                </div>
+                                <div class="h-[18px] w-[24px]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 - Experiment 4 -->
+                <div class="experiment-card" data-target="#experiment-4">
+                    <div class="card-inner">
+                        <div class="card-glow card-glow--blue"></div>
+                        <div class="card-cursor-glow card-cursor-glow--blue"></div>
+                        <div class="card-image-container">
+                            <div
+                                class="absolute aspect-[4096/2731] left-[-70px] right-[-60px] top-[calc(50%-0.5px)] translate-y-[-50%]">
+                                <img alt="" class="img-responsive" src="assets/mood-card.png" />
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-row">
+                                <div class="card-column">
+                                    <div class="card-title">
+                                        <p class="leading-[1.5] whitespace-pre">Experiment 4</p>
+                                    </div>
+                                </div>
+                                <div class="card-column">
+                                    <div class="text-mono-subdued">
+                                        <p class="leading-[1.3] whitespace-pre">MEDIAPIPE, SHADERS</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-row">
+                                <div class="card-column">
+                                    <div class="text-mono-subdued">
+                                        <p class="leading-[1.3] whitespace-pre">MOOD</p>
+                                    </div>
+                                </div>
+                                <div class="h-[18px] w-[24px]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 - Experiment 5 -->
+                <div class="experiment-card" data-target="#experiment-5">
+                    <div class="card-inner">
+                        <div class="card-glow card-glow--purple"></div>
+                        <div class="card-cursor-glow card-cursor-glow--purple"></div>
+                        <div class="card-image-container">
+                            <div
+                                class="absolute aspect-[4096/2731] left-[-86px] right-[-86px] top-[calc(50%+13px)] translate-y-[-50%]">
+                                <img alt="" class="img-responsive"
+                                    src="assets/6e1de2ae1fe0f77ae548f02e40bf581aeb78c598.png" />
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-row">
+                                <div class="card-column">
+                                    <div class="card-title">
+                                        <p class="leading-[1.5] whitespace-pre">Experiment 5</p>
+                                    </div>
+                                </div>
+                                <div class="card-column">
+                                    <div class="text-mono-subdued">
+                                        <p class="leading-[1.3] whitespace-pre">MOVENET, p5.js</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-row">
+                                <div class="card-column">
+                                    <div class="text-mono-subdued">
+                                        <p class="leading-[1.3] whitespace-pre">Body moVEMENTS</p>
+                                    </div>
+                                </div>
+                                <div class="h-[18px] w-[24px]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Duplicated Cards for Infinite Loop -->
+                <!-- Card 1 - Duplicate -->
+                <div class="experiment-card" data-target="#experiment-1">
+                    <div class="card-inner">
+                        <div class="card-glow card-glow--red"></div>
+                        <div class="card-cursor-glow card-cursor-glow--red"></div>
+                        <div class="card-image-container">
+                            <div
+                                class="absolute aspect-[3600/2166] left-[-87px] right-[-87px] top-1/2 translate-y-[-50%]">
+                                <img alt="" class="img-responsive"
+                                    src="assets/3a5afe57277d66bd5288de1dd25e61a1bdd42247.png" />
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-row">
+                                <div class="card-column">
+                                    <div class="card-title">
+                                        <p class="leading-[1.5] whitespace-pre">Experiment 1</p>
+                                    </div>
+                                </div>
+                                <div class="card-column">
+                                    <div class="text-mono-subdued">
+                                        <p class="leading-[1.3] whitespace-pre">p5.js</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-row">
+                                <div class="card-column">
+                                    <div class="text-mono-subdued">
+                                        <p class="leading-[1.3] whitespace-pre">TYPING ANALYSIS</p>
+                                    </div>
+                                </div>
+                                <div class="h-[18px] w-[24px]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 - Duplicate -->
+                <div class="experiment-card" data-target="#experiment-2">
+                    <div class="card-inner">
+                        <div class="card-glow card-glow--purple"></div>
+                        <div class="card-cursor-glow card-cursor-glow--purple"></div>
+                        <div class="card-image-container">
+                            <div class="absolute aspect-[4096/2731] bottom-0 left-1/2 top-0 translate-x-[-50%]">
+                                <img alt="" class="img-responsive"
+                                    src="assets/9700e272d77ee6825ad9b634ec2f021722bc6b86.png" />
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-row">
+                                <div class="card-column">
+                                    <div class="card-title">
+                                        <p class="leading-[1.5] whitespace-pre">Experiment 2</p>
+                                    </div>
+                                </div>
+                                <div class="card-column">
+                                    <div class="text-mono-subdued">
+                                        <p class="leading-[1.3] whitespace-pre">Arduino, THREE.js</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-row">
+                                <div class="card-column">
+                                    <div class="text-mono-subdued">
+                                        <p class="leading-[1.3] whitespace-pre">BREATH</p>
+                                    </div>
+                                </div>
+                                <div class="h-[18px] w-[24px]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 - Duplicate -->
+                <div class="experiment-card" data-target="#experiment-3">
+                    <div class="card-inner">
+                        <div class="card-glow card-glow--brown"></div>
+                        <div class="card-cursor-glow card-cursor-glow--brown"></div>
+                        <div class="card-image-container">
+                            <div
+                                class="absolute aspect-[1280/720] bottom-0 left-[calc(50%-14px)] top-0 translate-x-[-50%]">
+                                <img alt="" class="img-responsive"
+                                    src="assets/39f9baef6eacc6494583f02c709e484f4b314258.png" />
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-row">
+                                <div class="card-column">
+                                    <div class="card-title">
+                                        <p class="leading-[1.5] whitespace-pre">Experiment 3</p>
+                                    </div>
+                                </div>
+                                <div class="card-column">
+                                    <div class="text-mono-subdued">
+                                        <p class="leading-[1.3] whitespace-pre">Arduino, THREE.js</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-row">
+                                <div class="card-column">
+                                    <div class="text-mono-subdued">
+                                        <p class="leading-[1.3] whitespace-pre">HEART RATE</p>
+                                    </div>
+                                </div>
+                                <div class="h-[18px] w-[24px]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 - Duplicate -->
+                <div class="experiment-card" data-target="#experiment-4">
+                    <div class="card-inner">
+                        <div class="card-glow card-glow--blue"></div>
+                        <div class="card-cursor-glow card-cursor-glow--blue"></div>
+                        <div class="card-image-container">
+                            <div
+                                class="absolute aspect-[4096/2731] left-[-70px] right-[-60px] top-[calc(50%-0.5px)] translate-y-[-50%]">
+                                <img alt="" class="img-responsive" src="assets/mood-card.png" />
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-row">
+                                <div class="card-column">
+                                    <div class="card-title">
+                                        <p class="leading-[1.5] whitespace-pre">Experiment 4</p>
+                                    </div>
+                                </div>
+                                <div class="card-column">
+                                    <div class="text-mono-subdued">
+                                        <p class="leading-[1.3] whitespace-pre">MEDIAPIPE, SHADERS</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-row">
+                                <div class="card-column">
+                                    <div class="text-mono-subdued">
+                                        <p class="leading-[1.3] whitespace-pre">MOOD</p>
+                                    </div>
+                                </div>
+                                <div class="h-[18px] w-[24px]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 - Duplicate -->
+                <div class="experiment-card" data-target="#experiment-5">
+                    <div class="card-inner">
+                        <div class="card-glow card-glow--purple"></div>
+                        <div class="card-cursor-glow card-cursor-glow--purple"></div>
+                        <div class="card-image-container">
+                            <div
+                                class="absolute aspect-[4096/2731] left-[-86px] right-[-86px] top-[calc(50%+13px)] translate-y-[-50%]">
+                                <img alt="" class="img-responsive"
+                                    src="assets/6e1de2ae1fe0f77ae548f02e40bf581aeb78c598.png" />
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-row">
+                                <div class="card-column">
+                                    <div class="card-title">
+                                        <p class="leading-[1.5] whitespace-pre">Experiment 5</p>
+                                    </div>
+                                </div>
+                                <div class="card-column">
+                                    <div class="text-mono-subdued">
+                                        <p class="leading-[1.3] whitespace-pre">MOVENET, p5.js</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-row">
+                                <div class="card-column">
+                                    <div class="text-mono-subdued">
+                                        <p class="leading-[1.5] whitespace-pre">Body moVEMENTS</p>
+                                    </div>
+                                </div>
+                                <div class="h-[18px] w-[24px]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Main Content Section -->
+
+        <main class="container-main">
+            <!-- Intro Section -->
+            <div class="intro-section">
+                <div aria-hidden="true" class="h-[477px] overflow-hidden relative w-[497px]">
+                    <div
+                        class="absolute h-[477px] left-[calc(50%+0.5px)] top-[calc(50%+0.5px)] translate-x-[-50%] translate-y-[-50%] w-[497px]">
+
+                        <video src="assets/gradient-vid.mp4" class="w-full h-full object-cover" autoplay muted loop
+                            playsinline>
+                        </video>
+                    </div>
+                </div>
+                <p class="intro-text">This semester focuses on developing visual and interaction aesthetics<br>
+                    for each bodily input modality and exploring how different<br>
+                    technologies can shape the felt experience of embodied&nbsp;AI&nbsp;interaction.</p>
+            </div>
+
+            <!-- Experiment 1 -->
+            <div id="experiment-1" class="section-large">
+                <div class="experiment-header">
+                    <div class="content-column">
+                        <div class="flex-center">
+                            <div class="container-flipped">
+                                <div class="overflow-hidden relative rounded-[8px] w-[742px]">
+                                    <div class="aspect-[582/457] relative w-full">
+                                        <img alt="" class="img-responsive" src="assets/typing-1.png" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="content-description">
+                        <div class="tag-group">
+                            <div class="tag">
+                                <h2 class="tag-text">Experiment 1</h2>
+                            </div>
+                            <div class="tag">
+                                <h2 class="tag-text">p5.js</h2>
+                            </div>
+
+                        </div>
+                        <h1 class="block font-eb-garamond italic-text leading-none min-w-full relative text-[#eeeeee]">
+                            Type Trace</h1>
+                        <div class="min-w-full relative text-[#eeeeee]">
+                            <p class="mb-0">Before designing direct body-based inputs, the first experiment aims to
+                                examine
+                                whether existing text input already carries embodied information. Built on p5.js, the
+                                prototype tracks micro rhythms of writing like keystroke timing, hesitation patterns,
+                                revision rhythms, and pause durations.</p>
+                        </div>
+                        <p class="text-mono-muted min-w-full">INPUT: KEYBOARD</p>
+                    </div>
+                </div>
+                <div class="content-section">
+                    <div class="section-medium w-[900px]">
+                        <div class="gallery-row">
+                            <figure class="flex-1 block overflow-hidden relative rounded-[8px]">
+                                <div class="aspect-[1/1] relative w-full">
+                                    <img alt="" class="img-responsive" src="assets/typing-2.png" />
+                                </div>
+                            </figure>
+                            <figure class="flex-1 block overflow-hidden relative rounded-[8px]">
+                                <div class="aspect-[1/1] relative w-full">
+                                    <img alt="" class="img-responsive" src="assets/typing-3.png" />
+                                </div>
+                            </figure>
+                        </div>
+                        <p class="caption">The prototype designed with two phases, participants first transcribe a
+                            fixed poem, then write freely about their day. While data is captured in the background.</p>
+                    </div>
+                </div>
+                <div class="section-large pb-[80px]">
+                    <div class="section-medium w-full">
+                        <div class="gallery-row">
+                            <figure class="flex-1 block overflow-hidden relative rounded-[8px]">
+                                <div class="aspect-[1920/1080] relative w-full">
+                                    <video class="img-responsive" autoplay loop muted playsinline>
+                                        <source src="assets/typing-vid-1.mp4" type="video/mp4">
+                                    </video>
+
+                                </div>
+                            </figure>
+                        </div>
+                        <p class="caption">Phase 1: Poem transcription. The interface enforces accuracy, advancing only
+                            on correct input. Participants described this as "meditative", isolating the physical act of
+                            typing from thought.</p>
+                    </div>
+                </div>
+                <div class="box-border flex gap-[100px] items-start pt-0 px-0 relative w-full">
+
+                    <div class="content-column">
+                        <div class="section-medium pb-[80px] w-[850px] ml-auto">
+                            <div class="flex items-center justify-end relative w-full">
+                                <div class="container-flipped w-[850px]">
+                                    <figure class="block overflow-hidden relative rounded-[8px]">
+                                        <div class="aspect-[1920/1080] relative w-full">
+                                            <video class="img-responsive" autoplay loop muted playsinline>
+                                                <source src="assets/typing-vid-2.mp4" type="video/mp4">
+                                            </video>
+                                        </div>
+                                    </figure>
+                                </div>
+                            </div>
+                            <p class="caption">Phase 2: Freestyle writing. Pauses lengthen as participants "think about
+                                feelings" and search for words—the visible labor of translating internal states into
+                                text.</p>
+                        </div>
+                        <div class="section-medium pb-[80px] w-[850px] ml-auto">
+                            <div class="gallery-row">
+                                <figure class="flex-1 block overflow-hidden relative rounded-[8px]">
+                                    <div class="aspect-[16/9] relative w-full">
+                                        <img alt="" class="img-responsive" src="assets/typing-observation.png" />
+                                    </div>
+                                </figure>
+                            </div>
+                            <p class="caption">User observations: Testing with six participants revealed that typing
+                                styles also
+                                changes what pauses mean. </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+            <!-- Experiment 2 -->
+            <div id="experiment-2" class="section-large">
+                <div class="experiment-header">
+                    <div class="content-column">
+                        <div class="flex-center">
+                            <div class="container-flipped">
+                                <div class="overflow-hidden relative rounded-[8px] w-[742px]">
+                                    <div class="aspect-[582/457] relative w-full">
+                                        <img alt="" class="img-responsive" src="assets/breath-1.png" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="content-description">
+                        <div class="tag-group">
+                            <div class="tag">
+                                <h2 class="tag-text">Experiment 2</h2>
+                            </div>
+                            <div class="tag">
+                                <h2 class="tag-text">Arduino</h2>
+                            </div>
+                            <div class="tag">
+                                <h2 class="tag-text">WEBGL</h2>
+                            </div>
+                        </div>
+                        <h1 class="block font-eb-garamond italic-text leading-none min-w-full relative text-[#eeeeee]">
+                            Breath Ring</h1>
+                        <div class="min-w-full relative text-[#eeeeee]">
+                            <p class="mb-0">Breath Ring captures breath intensity using an Arduino microphone sensor and
+                                translates it into dynamic WebGL shaders. By inviting mindful, controlled breathing, the
+                                experiment makes invisible physiology visible, creating an immediate biofeedback loop
+                                that directs attention to the breath itself.</p>
+                        </div>
+                        <p class="text-mono-muted min-w-full">INPUT: Breath using Arduino sound sensor</p>
+                    </div>
+                </div>
+                <div class="content-section gap-[16px]">
+                    <div class="gallery-row">
+                        <figure class="flex-1 block overflow-hidden relative rounded-[8px]">
+                            <div class="aspect-[1/1] relative w-full">
+                                <img alt="" class="img-responsive" src="assets/breath-2.jpg" />
+                            </div>
+                        </figure>
+                        <figure class="flex-1 block overflow-hidden relative rounded-[8px]">
+                            <div class="aspect-[1/1] relative w-full">
+                                <img alt="" class="img-responsive" src="assets/breath-3.jpg" />
+                            </div>
+                        </figure>
+                    </div>
+                    <div class="section-medium w-full">
+                        <figure class="figure-image w-full">
+                            <div class="aspect-[1180/786] relative w-full">
+                                <video class="img-responsive" autoplay loop muted playsinline>
+                                    <source src="assets/breath-vid-1.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                        </figure>
+                        <p class="caption">Users blow into the sensor while the visuals mirrors their breath's loudness,
+                            duration, and rhythm through a real-time envelope system.</p>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+
+            <!-- Experiment 3 -->
+            <div id="experiment-3" class="section-large">
+                <div class="experiment-header">
+                    <div class="content-column">
+                        <div class="flex-center">
+                            <div class="container-flipped">
+                                <div class="overflow-hidden relative rounded-[8px] w-[742px]">
+                                    <div class="aspect-[582/457] relative w-full">
+                                        <img alt="" class="img-responsive" src="assets/hr-1.png" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="content-description">
+                        <div class="tag-group">
+                            <div class="tag">
+                                <h2 class="tag-text">Experiment 3</h2>
+                            </div>
+                            <div class="tag">
+                                <h2 class="tag-text">Arduino</h2>
+                            </div>
+                            <div class="tag">
+                                <h2 class="tag-text">THREE.JS</h2>
+                            </div>
+                        </div>
+                        <h1 class="block font-eb-garamond italic-text leading-none min-w-full relative text-[#eeeeee]">
+                            Pulse Check</h1>
+                        <div class="min-w-full relative text-[#eeeeee]">
+                            <p class="mb-0">Pulse Check translates heartbeat into light. A finger placed on a KY-039
+                                optical sensor feeds pulse data through Arduino to a Three.js shader visualisation,
+                                rendering the body's rhythm as glowing, breathing form. The experiment slows
+                                interaction to physiological time, making invisible circulation visible. By
+                                requiring sustained touch and stillness, it creates contemplative space between body
+                                and screen, a counterpoint to frictionless interfaces.</p>
+                        </div>
+                        <p class="text-mono-muted min-w-full">INPUT: HEART RATE using Arduino HEARTBEAT sensor</p>
+                    </div>
+                </div>
+                <div class="content-section gap-[16px]">
+                    <div class="section-medium w-full">
+                        <figure class="figure-image w-full">
+                            <div class="aspect-[16/9] relative w-full">
+                                <img alt="" class="img-responsive" src="assets/hr-2.png" />
+                            </div>
+                        </figure>
+                    </div>
+                    <div class="gallery-row">
+                        <figure class="flex-1 block overflow-hidden relative rounded-[8px]">
+                            <div class="aspect-[1/1] relative w-full">
+                                <img alt="" class="img-responsive" src="assets/hr-3.png" />
+                            </div>
+                        </figure>
+                        <figure class="flex-1 block overflow-hidden relative rounded-[8px]">
+                            <div class="aspect-[1/1] relative w-full">
+                                <img alt="" class="img-responsive" src="assets/hr-4.png" />
+                            </div>
+                        </figure>
+                    </div>
+                    <div class="section-medium w-full">
+                        <figure class="figure-image w-full">
+                            <div class="aspect-[2360/1490] relative w-full">
+                                <video class="img-responsive" autoplay loop muted playsinline>
+                                    <source src="assets/hr-vid-1.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                        </figure>
+                        <p class="caption">Finger on sensor captures pulse, Arduino calculates BPM and
+                            streams data to Three.js shader where heart rate drives breathing speed, rotation, and
+                            glow intensity</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experiment 4 -->
+            <div id="experiment-4" class="section-large">
+                <div class="experiment-header">
+                    <div class="content-column">
+                        <div class="flex-center">
+                            <div class="container-flipped">
+                                <div class="overflow-hidden relative rounded-[8px] w-[742px]">
+                                    <div class="aspect-[540/740] relative w-full">
+                                        <img alt="" class="img-responsive" src="assets/mood-1.png" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="content-description">
+                        <div class="tag-group">
+                            <div class="tag">
+                                <h2 class="tag-text">Experiment 4</h2>
+                            </div>
+                            <div class="tag">
+                                <h2 class="tag-text">MEDIAPIPE</h2>
+                            </div>
+                            <div class="tag">
+                                <h2 class="tag-text">WEBGL</h2>
+                            </div>
+                        </div>
+                        <h1 class="block font-eb-garamond italic-text leading-none min-w-full relative text-[#eeeeee]">
+                            Mood Gradient</h1>
+                        <div class="min-w-full relative text-[#eeeeee]">
+                            <p class="mb-0">A experiment that uses MediaPipe Face Landmarker to analyse facial
+                                blendshapes (smiles, frowns, brow movements) and translates expressions into soft
+                                shifting colours through WebGL shaders.</p>
+                            <p class="mb-0">&nbsp;</p>
+                            <p>Like a digital mood ring, the interface accumulates emotional signals over time,
+                                creating an ambient visual atmosphere that mirrors felt states without requiring
+                                verbal articulation.</p>
+                        </div>
+                        <p class="text-mono-muted min-w-full">INPUT: WEBCAM + MediaPipe Face Landmarker</p>
+                    </div>
+                </div>
+                <div class="content-section" style="padding-bottom: 0;">
+                    <figure class="figure-image w-full">
+                        <div class="aspect-[1714/1080] relative w-full">
+                            <video class="img-responsive" autoplay loop muted playsinline>
+                                <source src="assets/mood-vid-1.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                    </figure>
+                    <p class="caption">MediaPipe blendshapes detect facial expressions and WebGL
+                        shader creates an atmospheric presence</p>
+                </div>
+                <div class="content-section">
+                    <div class="gallery-row">
+                        <figure class="flex-1 block overflow-hidden relative rounded-[8px]">
+                            <div class="aspect-[1/1] relative w-full">
+                                <img alt="" class="img-responsive" src="assets/mood-2.png" />
+                            </div>
+                        </figure>
+                        <figure class="flex-1 block overflow-hidden relative rounded-[8px]">
+                            <div class="aspect-[1/1] relative w-full">
+                                <img alt="" class="img-responsive" src="assets/mood-3.png" />
+                            </div>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+
+
+            <!-- Experiment 5 -->
+            <div id="experiment-5" class="section-large">
+                <div class="experiment-header">
+                    <div class="content-column">
+                        <div class="flex-center">
+                            <div class="container-flipped">
+                                <div class="overflow-hidden relative rounded-[8px] w-[742px]">
+                                    <div class="aspect-[540/740] relative w-full">
+                                        <img alt="" class="img-responsive" src="assets/body-1.png" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="caption">15-second session captures users' movements, Gemini interprets those
+                            patterns as emotion and provide a reflective response</p>
+                    </div>
+                    <div class="content-description">
+                        <div class="tag-group">
+                            <div class="tag">
+                                <h2 class="tag-text">Experiment 5</h2>
+                            </div>
+                            <div class="tag">
+                                <h2 class="tag-text">MOVENET</h2>
+                            </div>
+                            <div class="tag">
+                                <h2 class="tag-text">p5.js</h2>
+                            </div>
+                            <div class="tag">
+                                <h2 class="tag-text">WEBGL</h2>
+                            </div>
+                        </div>
+                        <h1 class="block font-eb-garamond italic-text leading-none min-w-full relative text-[#eeeeee]">
+                            movementGPT</h1>
+                        <div class="min-w-full relative text-[#eeeeee]">
+                            <p class="mb-0">An installation that invites participants to move freely for 15 seconds,
+                                staying present with how their body feels. As they move, shader-based trails and
+                                particles paint their movement in real time.</p>
+                            <p class="mb-0">&nbsp;</p>
+                            <p>MoveNet measures velocity, spatial reach, and intensity. These motion data are then
+                                passed to the Gemini API, which generates short poetic reflections projected back
+                                onto the participant's torso.</p>
+                        </div>
+                        <p class="text-mono-muted min-w-full">INPUT: WEBCAM + Tensorflow, Movenet</p>
+                    </div>
+                </div>
+                <div class="section-large gap-[16px]">
+                    <div class="gallery-row">
+                        <figure class="flex-1 block overflow-hidden relative rounded-[8px]">
+                            <div class="aspect-[4096/2731] relative w-full">
+                                <img alt="" class="img-responsive" src="assets/body-2.png" />
+                            </div>
+                        </figure>
+                        <figure class="flex-1 block overflow-hidden relative rounded-[8px]">
+                            <div class="aspect-[4096/2731] relative w-full">
+                                <img alt="" class="img-responsive" src="assets/body-3.png" />
+                            </div>
+                        </figure>
+                        <figure class="flex-1 block overflow-hidden relative rounded-[8px]">
+                            <div class="aspect-[4096/2731] relative w-full">
+                                <video class="img-responsive" autoplay loop muted playsinline>
+                                    <source src="assets/body-vid-1.mp4" type="video/mp4">
+                                </video>
+                            </div>
+                        </figure>
+                    </div>
+
+
+                    <div class="content-section">
+                        <figure class="block overflow-hidden relative rounded-[8px] w-full">
+                            <div class="aspect-[4096/2731] relative w-full">
+                                <img alt="" class="img-responsive" src="assets/body-4.png" />
+                            </div>
+                        </figure>
+                    </div>
+                </div>
+
+
+
+                <div class="box-border flex gap-[100px] items-start pt-0 px-0 relative w-full">
+                    <div class="sidebar-text">
+                        <p class="mb-0">By making physical movement itself readable to the LLM, rather than asking
+                            users to put their feelings into words, the experiment aims to lower the barrier to
+                            reflection.</p>
+                        <p class="mb-0">&nbsp;</p>
+                        <p>It treats the body as the first site where emotional states surface, and lets language
+                            arrive after.</p>
+                    </div>
+                    <div class="content-column">
+                        <div class="section-medium pb-[80px] w-[850px] ml-auto">
+                            <div class="flex items-center justify-end relative w-full">
+                                <div class="container-flipped w-[850px]">
+                                    <figure class="block overflow-hidden relative rounded-[8px]">
+                                        <div class="aspect-[1920/1080] relative w-full">
+                                            <img alt="" class="img-responsive" src="assets/body-flow.png" />
+                                        </div>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-end relative w-full">
+                                <div class="container-flipped w-[850px]">
+                                    <figure class="block overflow-hidden relative rounded-[8px]">
+                                        <div class="aspect-[1920/1080] relative w-full">
+                                            <video class="img-responsive" autoplay loop muted playsinline>
+                                                <source src="assets/body-vid-2.mp4" type="video/mp4">
+                                            </video>
+                                        </div>
+                                    </figure>
+                                </div>
+                            </div>
+                            <p class="caption">MoveNet keypoint tracking generates shader particles, energy of the
+                                movements effects particle intensity</p>
+                        </div>
+                        <div class="section-medium pb-[80px] w-[850px] ml-auto">
+                            <div class="gallery-row">
+                                <figure class="flex-1 block overflow-hidden relative rounded-[8px]">
+                                    <div class="aspect-[1/1] relative w-full">
+                                        <img alt="" class="img-responsive" src="assets/body-5.png" />
+                                    </div>
+                                </figure>
+                                <figure class="flex-1 block overflow-hidden relative rounded-[8px]">
+                                    <div class="aspect-[1/1] relative w-full">
+                                        <img alt="" class="img-responsive" src="assets/body-6.png" />
+                                    </div>
+                                </figure>
+                            </div>
+                            <p class="caption whitespace-pre">setting up the projection and on the fly code tweaks
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <h1 class="block font-eb-garamond italic-text leading-none relative text-[#eeeeee] text-center w-full">
+                end of semester 1</h1>
+        </main>
+
+        <!-- Footer -->
+        <footer class="box-border flex items-start justify-between pb-[80px] pt-[20px] px-[20px] relative w-full">
+            <div class="flex-1 nav-section grow justify-between min-h-px relative">
+                <div class="flex gap-[20px] items-start relative w-[610px]">
+                    <div class="flex flex-col gap-[20px] items-start relative w-[295px]">
+                        <p class="text-mono-primary w-[295px] back-to-top" id="backToTop">↑ BACK TO TOP</p>
+                    </div>
+                </div>
+                <div class="flex gap-[20px] items-start relative w-[610px]">
+                    <div class="flex flex-col gap-[20px] items-start relative w-[295px]">
+                        <h2 class="block text-mono-primary w-full">
+                            GU YUYANG<br aria-hidden="true">AY 24/25<br>CATALOGUE OF MAKING
+                        </h2>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
