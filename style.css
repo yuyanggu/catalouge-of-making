@@ -176,7 +176,8 @@ body {
 .card-glow--red,
 .card-glow--purple,
 .card-glow--brown,
-.card-glow--blue {
+.card-glow--blue,
+.card-glow--teal {
     background-color: #ffffffcf;
 }
 
@@ -195,6 +196,10 @@ body {
 
 .experiment-card:hover .card-glow--blue {
     background-color: #0091ff;
+}
+
+.experiment-card:hover .card-glow--teal {
+    background-color: #14a89e;
 }
 
 /* Cursor-following glow effect */
@@ -229,6 +234,10 @@ body {
 
 .card-cursor-glow--blue {
     background-color: #0091ff;
+}
+
+.card-cursor-glow--teal {
+    background-color: #14a89e;
 }
 
 .card-image-container {
@@ -305,7 +314,7 @@ body {
     gap: 100px;
     align-items: flex-start;
     max-width: 1600px;
-    padding: 100px 50px;
+    padding: 100px 50px 0;
     position: relative;
     width: 100%;
 }
@@ -871,4 +880,418 @@ video::-moz-mute-button {
     transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     opacity: 0;
     mix-blend-mode: overlay;
+}
+
+.nav-divider {
+    width: 1px;
+    height: 16px;
+    margin: 0 6px;
+    background: rgba(255, 255, 255, 0.12);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* ========================================
+   PART TWO — RESIDUAL MOTION
+   ======================================== */
+
+.part-two-section {
+    position: relative;
+    width: 100%;
+    background-color: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Transition strip */
+.part-two-transition {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    padding: 240px 24px 220px;
+    text-align: center;
+    width: 100%;
+    max-width: 900px;
+}
+
+.part-two-eyebrow {
+    font-size: 13px !important;
+    letter-spacing: 0.4em !important;
+}
+
+/* Non-italic EB Garamond statement — same size as .italic-text (30px) */
+.part-two-statement {
+    font-family: 'EB Garamond', serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 30px;
+    letter-spacing: -0.6px;
+    line-height: 1.1;
+    color: #eeeeee;
+}
+
+.part-two-subline {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #898891;
+    max-width: 540px;
+    margin: 0 auto;
+}
+
+/* Hero container */
+.part-two-container {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 1680px;
+    padding: 0 40px;
+    width: 100%;
+}
+
+/* Hero: full-width image on top + content-description right-aligned below */
+.rm-hero {
+    gap: 0;
+    width: 100%;
+}
+
+.rm-hero-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1054 / 600;
+    overflow: hidden;
+    margin: 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.rm-hero-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rm-hero-image:hover img {
+    transform: scale(1.02);
+}
+
+.rm-hero-meta-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 700px;
+    gap: 120px;
+    align-items: start;
+    width: 100%;
+    padding: 80px 0 120px 0;
+}
+
+/* Hero content sits in the right 700px column, matching the image column
+   of panel 01 below for a consistent rhythm between hero and panels. */
+.rm-hero-meta-row .content-description {
+    grid-column: 2;
+    width: 100%;
+    max-width: 700px;
+}
+
+/* Panels */
+.rm-panels {
+    width: 100%;
+    max-width: 1680px;
+    padding: 0 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 220px;
+    margin-bottom: 240px;
+}
+
+.rm-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 700px;
+    gap: 120px;
+    align-items: center;
+    border-top: 1px solid #2d2d2d;
+    padding-top: 240px;
+}
+
+.rm-panel--reverse {
+    grid-template-columns: 700px minmax(0, 1fr);
+}
+
+.rm-panel--full {
+    grid-template-columns: 1fr;
+    gap: 120px;
+    justify-items: center;
+}
+
+.rm-panel-image {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    width: 100%;
+    cursor: pointer;
+}
+
+.rm-panel-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rm-panel-image:hover img {
+    transform: scale(1.03);
+}
+
+.rm-panel-image--landscape {
+    aspect-ratio: 4 / 3;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.rm-panel-image--portrait {
+    aspect-ratio: 3 / 4;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.rm-panel-text {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    align-items: flex-start;
+    max-width: 600px;
+    width: 100%;
+}
+
+/* In reversed panels, pin the text block to the right edge of its column
+   so it aligns with the hero content-description's right rail. */
+.rm-panel--reverse .rm-panel-text {
+    justify-self: end;
+}
+
+.rm-panel-text--centered {
+    align-items: center;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.rm-panel-number {
+    font-family: 'Sometype Mono', monospace !important;
+    font-size: 12px !important;
+    font-weight: 300 !important;
+    color: #898891;
+    letter-spacing: 0.32em !important;
+    text-transform: uppercase;
+    line-height: 1.3 !important;
+}
+
+/* Panel titles use .italic-text sizing (30px) but non-italic, matching .part-two-statement */
+.rm-panel-title {
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.1;
+    color: #eeeeee;
+}
+
+.rm-panel-text > p:not(.rm-panel-number) {
+    font-size: 18px;
+    line-height: 1.85;
+    color: #eeeeee;
+}
+
+.rm-spec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 12px;
+    padding-top: 32px;
+    border-top: 1px solid #2d2d2d;
+    width: 100%;
+}
+
+.rm-spec {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rm-spec-label {
+    font-family: 'Sometype Mono', monospace !important;
+    font-size: 11px !important;
+    font-weight: 300 !important;
+    color: #898891 !important;
+    letter-spacing: 0.32em !important;
+    text-transform: uppercase;
+    line-height: 1.3 !important;
+}
+
+.rm-spec-value {
+    font-family: 'Sometype Mono', monospace !important;
+    font-size: 13px !important;
+    font-weight: 300 !important;
+    color: #eeeeee !important;
+    letter-spacing: -0.24px !important;
+    line-height: 1.5 !important;
+    text-transform: none;
+}
+
+/* Panel 3 — full-bleed-ish image */
+.rm-panel-image-full {
+    width: 100%;
+    aspect-ratio: 1054 / 600;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 0;
+}
+
+.rm-panel-image-full img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rm-panel-image-full:hover img {
+    transform: scale(1.02);
+}
+
+/* Closing video — full-bleed */
+.rm-closing-video {
+    width: 100%;
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.rm-closing-video video {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* End-of-project line */
+.rm-end {
+    font-size: 30px !important;
+    text-align: center;
+    width: 100%;
+    padding: 40px 20px 220px;
+    color: #eeeeee;
+    line-height: 1 !important;
+}
+
+/* Fade-in animation for media on scroll */
+.rm-fade-target {
+    opacity: 0;
+}
+
+.rm-fade-target.rm-fade-in {
+    animation: blur-in 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ========================================
+   PART THREE — CODE AS THE CANVAS
+   ======================================== */
+
+.part-three-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.pub-flipbook-wrap {
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 40px 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+}
+
+/* Stage wrapper holds the transform so StPageFlip's inline styles on the
+   mount can't override it. On load it's translated left by half a page
+   so the cover (which sits in the right slot of the 2-page layout) is
+   centered in the wrapper. JS toggles -half / 0 / +half on page change. */
+.pub-flipbook-stage {
+    transform: translateX(-270px);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.pub-flipbook {
+    touch-action: none;
+}
+
+.pub-page {
+    background-color: #0a0a0a;
+    background-repeat: no-repeat;
+}
+
+.pub-flipbook-caption {
+    font-family: 'Sometype Mono', monospace;
+    font-size: 12px;
+    color: #898891;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    line-height: 1.3;
+}
+
+/* ========================================
+   PART TWO — RESPONSIVE
+   ======================================== */
+
+@media (max-width: 1024px) {
+    .rm-panel {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+
+    .rm-panel-text {
+        width: 100%;
+        max-width: 100%;
+        justify-self: stretch;
+    }
+
+    .rm-panels {
+        gap: 160px;
+    }
+}
+
+@media (max-width: 640px) {
+    .part-two-transition {
+        padding: 160px 24px 140px;
+    }
+
+    .part-two-container {
+        padding: 0 24px;
+    }
+
+    .rm-panels {
+        padding: 0 24px;
+        gap: 120px;
+        margin-bottom: 160px;
+    }
+
+    .rm-spec-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
 }

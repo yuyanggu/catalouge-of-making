@@ -22,6 +22,7 @@
     <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
     <script src="https://unpkg.com/split-type"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
 
 </head>
 
@@ -36,6 +37,8 @@
                 <button class="nav-button" data-target="#experiment-3">3</button>
                 <button class="nav-button" data-target="#experiment-4">4</button>
                 <button class="nav-button" data-target="#experiment-5">5</button>
+                <div class="nav-divider" aria-hidden="true"></div>
+                <button class="nav-button" data-target="#experiment-6">RM</button>
                 <div class="nav-pill"></div>
                 <div class="nav-glow"></div>
             </div>
@@ -55,7 +58,7 @@
                 <div class="flex-1 flex flex-col gap-[100px] items-start min-h-px relative">
                     <div class="nav-section relative w-full">
                         <div class="flex-1 text-mono-primary">
-                            <h2 class="block mb-0 animate-reveal delay-2">AY 24/25 GRADUATION PROJECT</h2>
+                            <h2 class="block mb-0 animate-reveal delay-2">AY 25/26 GRADUATION PROJECT</h2>
                             <h2 class="block animate-reveal delay-3">GU YUYANG</h2>
                         </div>
                     </div>
@@ -65,20 +68,18 @@
                             Catalogue of making
                         </h1>
                         <div class="relative w-full">
-                            <p class="mb-0 animate-reveal delay-5">Prompted by the Body begins with a simple question:
-                                what happens when our
-                                bodies, rather than our keyboards, lead the conversation with AI?</p>
+                            <p class="mb-0 animate-reveal delay-5">Current AI interfaces reduce human expression to
+                                typed text, leaving out what the body communicates without words. This project
+                                investigates how somatic signals can become a primary mode of input.</p>
                             <p class="mb-0">&nbsp;</p>
-                            <p class="mb-0 animate-reveal delay-6">The disembodied nature of current LLM chat
-                                interfaces, which reduce human
-                                expression to typed text and systematically discard the rich somatic information present
-                                in how we think, feel, and communicate.</p>
+                            <p class="mb-0 animate-reveal delay-6">Five experiments across typing rhythm, breath, pulse,
+                                facial expression, and movement each confirmed the body carries contextual information
+                                a chat window can't reach, yet each returned responses to the screen rather than back
+                                to the body.</p>
                             <p class="mb-0">&nbsp;</p>
-                            <p class="animate-reveal delay-7">Through 5 experiments, beginning with an analysis of
-                                typing patterns to establish embodied baselines in text input, then exploring breath,
-                                heart rate, mood, and movement as direct body-based modalities, the project investigates
-                                how embodied interactions can make reflective AI engagement more accessible and
-                                grounded.</p>
+                            <p class="animate-reveal delay-7">These findings converge in Residual Motion, a prototype
+                                for solo ACL rehabilitation where pose detection and a wearable knee sensor feed a
+                                particle visualisation and an AI voice designed to witness rather than instruct.</p>
                         </div>
                     </div>
                 </div>
@@ -273,6 +274,42 @@
                     </div>
                 </div>
 
+                <!-- Card 6 - Residual Motion -->
+                <div class="experiment-card" data-target="#experiment-6">
+                    <div class="card-inner">
+                        <div class="card-glow card-glow--teal"></div>
+                        <div class="card-cursor-glow card-cursor-glow--teal"></div>
+                        <div class="card-image-container">
+                            <div
+                                class="absolute aspect-[2398/1792] left-[-40px] right-[-40px] top-1/2 translate-y-[-50%]">
+                                <img alt="Laptop running Residual Motion on a stool, user beside it" class="img-responsive" src="assets/rm-03.jpg" />
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-row">
+                                <div class="card-column">
+                                    <div class="card-title">
+                                        <p class="leading-[1.5] whitespace-pre">Residual Motion</p>
+                                    </div>
+                                </div>
+                                <div class="card-column">
+                                    <div class="text-mono-subdued">
+                                        <p class="leading-[1.3] whitespace-pre">MOVENET, ESP32</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-row">
+                                <div class="card-column">
+                                    <div class="text-mono-subdued">
+                                        <p class="leading-[1.3] whitespace-pre">RECOVERY</p>
+                                    </div>
+                                </div>
+                                <div class="h-[18px] w-[24px]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Duplicated Cards for Infinite Loop -->
                 <!-- Card 1 - Duplicate -->
                 <div class="experiment-card" data-target="#experiment-1">
@@ -456,6 +493,42 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Card 6 - Residual Motion - Duplicate -->
+                <div class="experiment-card" data-target="#experiment-6">
+                    <div class="card-inner">
+                        <div class="card-glow card-glow--teal"></div>
+                        <div class="card-cursor-glow card-cursor-glow--teal"></div>
+                        <div class="card-image-container">
+                            <div
+                                class="absolute aspect-[2398/1792] left-[-40px] right-[-40px] top-1/2 translate-y-[-50%]">
+                                <img alt="Laptop running Residual Motion on a stool, user beside it" class="img-responsive" src="assets/rm-03.jpg" />
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-row">
+                                <div class="card-column">
+                                    <div class="card-title">
+                                        <p class="leading-[1.5] whitespace-pre">Residual Motion</p>
+                                    </div>
+                                </div>
+                                <div class="card-column">
+                                    <div class="text-mono-subdued">
+                                        <p class="leading-[1.3] whitespace-pre">MOVENET, ESP32</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-row">
+                                <div class="card-column">
+                                    <div class="text-mono-subdued">
+                                        <p class="leading-[1.3] whitespace-pre">RECOVERY</p>
+                                    </div>
+                                </div>
+                                <div class="h-[18px] w-[24px]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </main>
 
@@ -473,9 +546,12 @@
                         </video>
                     </div>
                 </div>
-                <p class="intro-text">This semester focuses on developing visual and interaction aesthetics<br>
-                    for each bodily input modality and exploring how different<br>
-                    technologies can shape the felt experience of embodied&nbsp;AI&nbsp;interaction.</p>
+                <div class="flex flex-col items-center">
+                    <p class="text-mono-muted part-two-eyebrow mb-[24px]">PART ONE</p>
+                    <p class="intro-text">Semester 1 focuses on developing visual and interaction aesthetics<br>
+                        for each bodily input modality and exploring how different<br>
+                        technologies can shape the felt experience of embodied&nbsp;AI&nbsp;interaction.</p>
+                </div>
             </div>
 
             <!-- Experiment 1 -->
@@ -946,9 +1022,171 @@
 
 
 
-            <h1 class="block font-eb-garamond italic-text leading-none relative text-[#eeeeee] text-center w-full">
-                end of semester 1</h1>
         </main>
+
+        <!-- ========================================
+             SEMESTER 2 — RESIDUAL MOTION
+             ======================================== -->
+        <section class="part-two-section">
+
+            <!-- Transition strip -->
+            <div class="part-two-transition">
+                <p class="text-mono-muted part-two-eyebrow">PART TWO</p>
+                <h2 class="font-eb-garamond part-two-statement rm-fade-target">
+                    From five modalities to one.
+                </h2>
+                <p class="part-two-subline">Semester 2 narrows the catalogue into a single project — applied to the long, quiet space of recovery.</p>
+            </div>
+
+            <!-- Hero — full-width image on top, content-description aligned right below -->
+            <div class="part-two-container">
+                <div id="experiment-6" class="section-large rm-hero">
+                    <figure class="rm-hero-image">
+                        <img src="assets/rm-main.png"
+                            alt="Residual Motion — particle visualization with live keypoint data overlay" />
+                    </figure>
+                    <div class="rm-hero-meta-row">
+                        <div class="content-description">
+                            <div class="tag-group">
+                                <div class="tag">
+                                    <h2 class="tag-text">THREE.js</h2>
+                                </div>
+                                <div class="tag">
+                                    <h2 class="tag-text">TensorFlow</h2>
+                                </div>
+                                <div class="tag">
+                                    <h2 class="tag-text">MoveNet</h2>
+                                </div>
+                                <div class="tag">
+                                    <h2 class="tag-text">Arduino</h2>
+                                </div>
+                            </div>
+                            <h1
+                                class="block font-eb-garamond italic-text leading-none min-w-full relative text-[#eeeeee]">
+                                Residual Motion</h1>
+                            <div class="min-w-full relative text-[#eeeeee]">
+                                <p class="mb-0">A web-based tool for ACL recovery that takes the body itself as its
+                                    primary input.</p>
+                                <p class="mb-0">&nbsp;</p>
+                                <p>You pick an exercise, perform it in front of your laptop with a small sensor
+                                    strapped to the knee, and watch your movement mirrored in real time as a particle
+                                    figure on screen. An AI voice speaks occasionally through the session, at the first
+                                    rep, at a shift in the data, or when form begins to drift, there to witness the
+                                    session rather than direct it.</p>
+                            </div>
+                            <p class="text-mono-muted min-w-full">INPUT: WEBCAM (MOVENET) + KNEE IMU (SEEED NRF52840 +
+                                ONBOARD IMU, BLUETOOTH STREAMING)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panels -->
+            <div class="rm-panels">
+
+                <!-- Panel 1 — A solitary process -->
+                <article class="rm-panel">
+                    <div class="rm-panel-text">
+                        <p class="rm-panel-number">01 — CONTEXT</p>
+                        <h2 class="font-eb-garamond italic-text rm-panel-title">A solitary process</h2>
+                        <p>ACL recovery takes months, and between clinic appointments most of the work happens at home,
+                            the same exercises repeating day after day with no one there to confirm the form is right.
+                            Residual Motion is built for that in-between space, a home rehab system for the hours that
+                            would otherwise be spent alone with a recovering body.</p>
+                    </div>
+                    <figure class="rm-panel-image rm-panel-image--landscape rm-fade-target">
+                        <img src="assets/rm-03.jpg" alt="Laptop running Residual Motion on a stool, user beside it" />
+                    </figure>
+                </article>
+
+                <!-- Panel 2 — Two scales of sensing -->
+                <article class="rm-panel rm-panel--reverse">
+                    <figure class="rm-panel-image rm-panel-image--portrait rm-fade-target">
+                        <img src="assets/rm-02.jpg" alt="Knee-worn IMU sensor mid-lunge" />
+                    </figure>
+                    <div class="rm-panel-text">
+                        <p class="rm-panel-number">02 — SENSING</p>
+                        <h2 class="font-eb-garamond italic-text rm-panel-title">Two scales of sensing</h2>
+                        <p>Two sensors run in parallel. The laptop's webcam handles whole-body posture, with MoveNet
+                            tracking seventeen keypoints at thirty frames per second, enough to follow a full exercise
+                            from a few metres away. A small custom module strapped to the knee, built around a Seeed
+                            nRF52840 with its onboard IMU, streams six-axis motion over Bluetooth at fifty hertz,
+                            picking up the fine tremor and joint angles a camera can't resolve.</p>
+                        <div class="rm-spec-grid">
+                            <div class="rm-spec">
+                                <p class="rm-spec-label">CAMERA</p>
+                                <p class="rm-spec-value">17 keypoints @ 30 fps<br>MoveNet · TensorFlow.js</p>
+                            </div>
+                            <div class="rm-spec">
+                                <p class="rm-spec-label">KNEE IMU</p>
+                                <p class="rm-spec-value">6-axis motion @ 50 Hz<br>Bluetooth streaming</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Panel 3 — Particles as feedback (full width) -->
+                <article class="rm-panel rm-panel--full">
+                    <div class="rm-panel-text rm-panel-text--centered">
+                        <p class="rm-panel-number">03 — VISUALISATION</p>
+                        <h2 class="font-eb-garamond italic-text rm-panel-title">Particles as feedback</h2>
+                        <p>Movement is rendered back as a particle figure, roughly 260,000 GPU particles drawn in two
+                            layers, one filling the body's silhouette and another tracing the skeleton. The particles
+                            settle when the body holds still and scatter as it moves, mapping each limb in real time so
+                            the motion of the exercise becomes something you can see as you perform it.</p>
+                    </div>
+                    <figure class="rm-panel-image-full rm-fade-target">
+                        <img src="assets/rm-sidebyside.png"
+                            alt="Body and particle visualisation side by side, mid-squat" />
+                    </figure>
+                </article>
+
+                <!-- Panel 4 — A quiet presence -->
+                <article class="rm-panel">
+                    <div class="rm-panel-text">
+                        <p class="rm-panel-number">04 — COMPANION</p>
+                        <h2 class="font-eb-garamond italic-text rm-panel-title">An AI that witnesses, not coaches</h2>
+                        <p>Instead of asking how you feel, the app streams movement data to an AI language model in the
+                            background, rep count, form quality, range of motion, knee angle, tremor, and lets it speak
+                            a sentence or two aloud when something shifts. The AI isn't there to correct or instruct,
+                            only to register what the body is doing and occasionally reflect it back in its own voice.
+                            Most of the time, it says nothing at all.</p>
+                    </div>
+                    <figure class="rm-panel-image rm-panel-image--landscape rm-fade-target">
+                        <img src="assets/rm-06.jpg" alt="User performing an exercise with the prototype" />
+                    </figure>
+                </article>
+            </div>
+
+            <!-- Closing showpiece — full-bleed video -->
+            <figure class="rm-closing-video rm-fade-target">
+                <video src="assets/residual_motion_video.mp4" autoplay loop muted playsinline></video>
+            </figure>
+
+        </section>
+
+        <!-- ========================================
+             PART THREE — CODE AS THE CANVAS
+             ======================================== -->
+        <section class="part-three-section">
+            <div class="part-two-transition">
+                <p class="text-mono-muted part-two-eyebrow">PART THREE</p>
+                <h2 class="font-eb-garamond part-two-statement rm-fade-target">
+                    A record of making with the machine.
+                </h2>
+                <p class="part-two-subline">Code as the Canvas is a short publication on two semesters of building
+                    with Claude Code, a record of the experiments, learnings, and recommendations that came out of
+                    working with a tool that can read the codebase, write into it, and hold the whole project in
+                    context. Part reflection, part practical guide for designers stepping into the same territory.</p>
+            </div>
+
+            <div class="pub-flipbook-wrap">
+                <div class="pub-flipbook-stage">
+                    <div id="pub-flipbook" class="pub-flipbook" aria-label="Code as the Canvas — interactive publication"></div>
+                </div>
+                <p class="pub-flipbook-caption">Drag a corner or click the edges to turn a page.</p>
+            </div>
+        </section>
 
         <!-- Footer -->
         <footer class="box-border flex items-start justify-between pb-[80px] pt-[20px] px-[20px] relative w-full">
@@ -961,7 +1199,7 @@
                 <div class="flex gap-[20px] items-start relative w-[610px]">
                     <div class="flex flex-col gap-[20px] items-start relative w-[295px]">
                         <h2 class="block text-mono-primary w-full">
-                            GU YUYANG<br aria-hidden="true">AY 24/25<br>CATALOGUE OF MAKING
+                            GU YUYANG<br aria-hidden="true">AY 25/26<br>CATALOGUE OF MAKING
                         </h2>
                     </div>
                 </div>

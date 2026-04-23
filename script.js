@@ -54,33 +54,6 @@ experimentCards.forEach(card => {
     });
 });
 
-// Infinite carousel scroll - no manual interaction needed
-// The carousel automatically scrolls via CSS animation
-
-// Intersection Observer for fade-in animations
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-        }
-    });
-}, observerOptions);
-
-// Observe all experiment sections
-const experimentSections = document.querySelectorAll('[class*="flex flex-col gap-[50px]"]');
-experimentSections.forEach(section => {
-    section.style.opacity = '0';
-    section.style.transform = 'translateY(20px)';
-    section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(section);
-});
-
 // Intro text scroll animation
 const introText = document.querySelector('.intro-text');
 if (introText) {
@@ -147,23 +120,8 @@ if (introHeader) {
                         card.classList.remove('animate-reveal');
                         card.style.animationDelay = '';
 
-                        // Explicitly reset transform to avoid jump, but allow tilt to take over
                         card.style.transform = 'none';
-
-                        // Force a reflow to ensure the removal of the class is processed
                         void card.offsetWidth;
-
-                        // Allow vanilla-tilt to take over (it watches mouse movement)
-                        // We might need to re-initialize or just let it be. 
-                        // The issue might be that removing the class removes the 'forwards' state
-                        // which holds it at translateY(0). 
-                        // But the default CSS for .experiment-card should be translateY(0) anyway?
-                        // Let's check style.css. 
-                        // .experiment-card has no default transform.
-                        // The animation moves it from translateY(20px) to 0.
-                        // So removing the class should be fine IF the default is 0.
-                        // However, if vanilla-tilt has already applied a transform, it might jump.
-                        // Let's try setting a transition on the card to smooth out any jump.
 
                         card.style.transition = 'transform 0.5s ease, opacity 0.5s ease';
 
@@ -329,7 +287,7 @@ document.addEventListener('click', (e) => {
     const target = e.target;
 
     // Check if the clicked element is inside a figure in .section-large
-    const figure = target.closest('.section-large figure');
+    const figure = target.closest('.section-large figure, .rm-panel figure, .rm-panel-image-full, .rm-closing-video');
 
     if (figure) {
         const img = figure.querySelector('img.img-responsive');
@@ -440,10 +398,27 @@ const sectionObserver = new IntersectionObserver((entries) => {
     });
 }, sectionObserverOptions);
 
-// Observe all experiment sections
-document.querySelectorAll('.section-large[id^="experiment-"]').forEach(section => {
+// Observe all experiment sections (sem 1 + sem 2 RM hero)
+document.querySelectorAll('.section-large[id^="experiment-"], #experiment-6').forEach(section => {
     sectionObserver.observe(section);
 });
+
+// ========================================
+// PART TWO — fade-in on scroll
+// ========================================
+const rmFadeTargets = document.querySelectorAll('.rm-fade-target');
+if (rmFadeTargets.length) {
+    const rmFadeObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('rm-fade-in');
+                rmFadeObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+
+    rmFadeTargets.forEach(el => rmFadeObserver.observe(el));
+}
 
 // Also observe intro section to clear active state if we scroll back up to it
 const introObserverForPill = new IntersectionObserver((entries) => {
@@ -476,3 +451,100 @@ navButtons.forEach(button => {
         }
     });
 });
+
+// ============================================================
+// Part Three — Code as the Canvas flipbook (StPageFlip)
+// ============================================================
+(function initPublicationFlipbook() {
+    const mount = document.getElementById('pub-flipbook');
+    if (!mount || typeof St === 'undefined' || !St.PageFlip) return;
+
+    const base = 'assets/publication/';
+    const cover = { src: base + 'pub-01-cover.jpg', alt: 'Code as the Canvas front cover' };
+    const back = { src: base + 'pub-13-back.jpg', alt: 'Code as the Canvas back cover' };
+    const spreads = [
+        { src: base + 'pub-02.jpg', alt: 'Spread two' },
+        { src: base + 'pub-03.jpg', alt: 'Spread three' },
+        { src: base + 'pub-04.jpg', alt: 'Spread four' },
+        { src: base + 'pub-05.jpg', alt: 'Spread five' },
+        { src: base + 'pub-06.jpg', alt: 'Spread six' },
+        { src: base + 'pub-07.jpg', alt: 'Spread seven' },
+        { src: base + 'pub-08.jpg', alt: 'Spread eight' },
+        { src: base + 'pub-09.jpg', alt: 'Spread nine' },
+        { src: base + 'pub-10.jpg', alt: 'Spread ten' },
+        { src: base + 'pub-11.jpg', alt: 'Spread eleven' },
+        { src: base + 'pub-12.jpg', alt: 'Spread twelve' }
+    ];
+
+    const pages = [];
+    const cssRules = ['.pub-page { background-color: #0a0a0a; background-repeat: no-repeat; }'];
+
+    let i = 0;
+    const coverCls = `pub-page-${i++}`;
+    cssRules.push(`.${coverCls} { background-image: url(${cover.src}); background-size: 100% 100%; background-position: center; }`);
+    pages.push({ cls: coverCls, alt: cover.alt });
+
+    spreads.forEach((s) => {
+        const leftCls = `pub-page-${i++}`;
+        const rightCls = `pub-page-${i++}`;
+        cssRules.push(`.${leftCls} { background-image: url(${s.src}); background-size: 200% 100%; background-position: left center; }`);
+        cssRules.push(`.${rightCls} { background-image: url(${s.src}); background-size: 200% 100%; background-position: right center; }`);
+        pages.push({ cls: leftCls, alt: `${s.alt}, left page` });
+        pages.push({ cls: rightCls, alt: `${s.alt}, right page` });
+    });
+
+    const backCls = `pub-page-${i++}`;
+    cssRules.push(`.${backCls} { background-image: url(${back.src}); background-size: 100% 100%; background-position: center; }`);
+    pages.push({ cls: backCls, alt: back.alt });
+
+    const styleEl = document.createElement('style');
+    styleEl.setAttribute('data-publication-flipbook', 'true');
+    styleEl.textContent = cssRules.join('\n');
+    document.head.appendChild(styleEl);
+
+    pages.forEach((p) => {
+        const el = document.createElement('div');
+        el.className = `pub-page ${p.cls}`;
+        el.setAttribute('role', 'img');
+        el.setAttribute('aria-label', p.alt);
+        mount.appendChild(el);
+    });
+
+    const flip = new St.PageFlip(mount, {
+        width: 540,
+        height: 765,
+        size: 'fixed',
+        showCover: true,
+        drawShadow: true,
+        maxShadowOpacity: 0.5,
+        flippingTime: 500,
+        usePortrait: false,
+        startZIndex: 0,
+        autoSize: false,
+        mobileScrollSupport: true,
+        clickEventForward: true,
+        useMouseEvents: true,
+        swipeDistance: 30,
+        showPageCorners: true,
+        disableFlipByClick: false,
+        startPage: 0
+    });
+
+    flip.loadFromHTML(mount.querySelectorAll('.pub-page'));
+
+    // Center the single cover / back-cover pages when the book is closed.
+    // In 2-page landscape mode with showCover:true, the cover occupies only the
+    // right slot (and back cover only the left), so the book appears offset.
+    // Translate the stage wrapper by half a page width to re-center it, then
+    // return to 0 once a real spread is open.
+    const stage = mount.parentElement;
+    const halfPage = 270;
+    const lastPage = pages.length - 1;
+    const setPosition = (pageNum) => {
+        if (!stage) return;
+        if (pageNum <= 0) stage.style.transform = `translateX(-${halfPage}px)`;
+        else if (pageNum >= lastPage) stage.style.transform = `translateX(${halfPage}px)`;
+        else stage.style.transform = 'translateX(0)';
+    };
+    flip.on('flip', (e) => setPosition(e.data));
+})();
