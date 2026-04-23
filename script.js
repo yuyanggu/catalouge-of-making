@@ -502,6 +502,16 @@ navButtons.forEach(button => {
     styleEl.textContent = cssRules.join('\n');
     document.head.appendChild(styleEl);
 
+    // Preload every spread up-front so flipping never waits on a network fetch.
+    // CSS background-images on hidden flipbook pages can be deferred by the
+    // browser; forcing Image() loads guarantees they're in the cache.
+    const preloadSources = [cover.src, back.src, ...spreads.map((s) => s.src)];
+    preloadSources.forEach((src) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = src;
+    });
+
     pages.forEach((p) => {
         const el = document.createElement('div');
         el.className = `pub-page ${p.cls}`;
